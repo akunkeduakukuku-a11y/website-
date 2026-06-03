@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Tugas - Reginaldo Haryanto Ardi</title>
+    <style>
+        /* --- UTAMA & WARNA PREMIUM --- */
+        :root {
+            --primary-bg: #44408a;    /* Warna ungu premium */
+            --bg-light: #faf9f6;      
+            --text-main: #222;        
+            --text-muted: #555;       
+            --border-color: #eaeaea;  
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-weight: normal;
+        }
+
+        /* --- HEADER BANNER UNGU --- */
+        .header-hero {
+            background-color: var(--primary-bg);
+            color: white;
+            padding: 50px 25px 30px 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-hero::before, .header-hero::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .header-hero::before { width: 400px; height: 400px; top: -150px; right: -100px; }
+        .header-hero::after { width: 300px; height: 300px; bottom: -150px; left: 10%; }
+
+        .header-content { position: relative; z-index: 1; }
+        .tagline { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.7; margin-bottom: 15px; }
+        .header-hero h1 { font-size: 36px; margin: 0 0 15px 0; line-height: 1.2; }
+        .subtitle { font-size: 15px; opacity: 0.85; margin-bottom: 40px; }
+        hr.divider { border: 0; border-top: 1px solid rgba(255, 255, 255, 0.15); margin-bottom: 25px; }
+
+        .info-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        .info-item .label { display: block; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; opacity: 0.6; margin-bottom: 8px; }
+        .info-item .value { display: block; font-size: 13px; opacity: 0.9; line-height: 1.4; }
+
+        /* --- MENU TABS --- */
+        .nav-tabs {
+            display: flex;
+            background-color: white;
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 10px;
+        }
+        
+        .nav-tabs a {
+            text-decoration: none;
+            color: var(--text-muted);
+            padding: 18px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-tabs a.active {
+            color: var(--primary-bg);
+            border-bottom-color: var(--primary-bg);
+        }
+
+        /* --- KONTEN UTAMA --- */
+        .main-content {
+            padding: 35px 25px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- TENTANG SAYA --- */
+        .profile-section {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+        }
+
+        .profile-container {
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+            margin-top: 20px;
+        }
+
+        .profile-frame {
+            flex-shrink: 0;
+            width: 150px;
+            height: 190px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 3px solid #f0f0fa;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            background-color: #eee;
+        }
+
+        .profile-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-details {
+            flex-grow: 1;
+        }
+
+        .profile-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .profile-table td {
+            padding: 8px 4px;
+            font-size: 15px;
+            vertical-align: top;
+        }
+
+        .profile-table td.label-bio {
+            width: 35%;
+            font-weight: bold;
+            color: var(--primary-bg);
+        }
+
+        /* --- KARTU DAFTAR TUGAS --- */
+        .card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .card h3 { font-size: 18px; margin-top: 0; margin-bottom: 25px; }
+
+        .list-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding-bottom: 25px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .list-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .badge {
+            background-color: #f0f0fa;
+            color: var(--primary-bg);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        .item-text {
+            flex-grow: 1;
+        }
+
+        .item-text h4 { margin: 0 0 10px 0; font-size: 16px; color: #222; border-bottom: 1px dashed #ddd; padding-bottom: 5px; }
+        
+        /* Gaya Teks Soal */
+        .soal-box {
+            background-color: #fcfcfc;
+            border-left: 3px solid #ccc;
+            padding: 10px 15px;
+            margin: 10px 0;
+            font-size: 13.5px;
+            color: #333;
+        }
+        
+        .soal-box ol, .soal-box ul {
+            margin: 5px 0;
+            padding-left: 20px;
+        }
+
+        .info-note {
+            font-size: 12px;
+            color: #777;
+            font-style: italic;
+            margin-top: 8px;
+            display: block;
+        }
+
+        .tombol-buka {
+            font-size: 13px;
+            color: white;
+            background-color: var(--primary-bg);
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 12px;
+            padding: 6px 14px;
+            border-radius: 6px;
+            display: inline-block;
+            transition: 0.2s;
+        }
+
+        .tombol-buka:hover { background-color: #33306b; }
+
+        /* REKAYASA RESPONSIF UTK LAYAR HP */
+        @media (max-width: 600px) {
+            .info-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+            .profile-container { flex-direction: column; align-items: center; text-align: center; }
+            .profile-frame { width: 140px; height: 175px; }
+            .profile-table td { display: block; width: 100%; text-align: left; }
+            .profile-table td.label-bio { padding-bottom: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Atas Banner Ungu -->
+    <header class="header-hero">
+        <div class="header-content">
+            <div class="tagline">Portofolio Digital</div>
+            <h1>KUMPULAN TUGAS ALGORITMA PEMBROGRAMAN</h1>
+            <div class="subtitle">Ruang Penyimpanan Mandiri Tugas Kuliah Informatika</div>
+            
+            <hr class="divider">
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="label">Mata Kuliah</span>
+                    <span class="value">Algoritma &<br>Pemrograman</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Bahasa</span>
+                    <span class="value">Python /<br>Bebas</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Metode</span>
+                    <span class="value">Pseudocode<br>→ Kode</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Penyimpanan</span>
+                    <span class="value">Cloud Storage<br>Integrated</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-tabs">
+        <a href="#" class="active">Daftar Tugas & Profil</a>
+    </nav>
+
+    <main class="main-content">
+        
+        <!-- BAGIAN DATA DIRI / TENTANG SAYA -->
+        <section class="profile-section">
+            <h2>Tentang Saya</h2>
+            <p>Website ini dikembangkan secara mandiri menggunakan kombinasi HTML dan CSS untuk mengelola, mengarsipkan, serta mempublikasikan seluruh dokumentasi tugas perkuliahan secara terstruktur.</p>
+            
+            <div class="profile-container">
+                <!-- Tempat Foto -->
+                <div class="profile-frame">
+                    <!-- GANTI 'foto-saya.jpg' dengan nama file foto asli Anda -->
+                    <img src="foto-saya.jpeg.jpeg" alt="Foto Reginaldo Haryanto Ardi">
+                </div>
+
+                <!-- Detail Biodata -->
+                <div class="profile-details">
+                    <table class="profile-table">
+                        <tr>
+                            <td class="label-bio">Nama Lengkap</td>
+                            <td>: Reginaldo Haryanto Ardi</td>
+                        </tr>
+                        <tr>
+                            <td class="label-bio">NIM</td>
+                            <td>: 250403010009</td>
+                        </tr>
+                        <tr>
+                            <td class="label-bio">Program Studi</td>
+                            <td>: Teknik Informatika (S1)</td>
+                        </tr>
+                        <tr>
+                            <td class="label-bio">Instansi</td>
+                            <td>: Universitas PGRI Kanjuruhan Malang</td>
+                        </tr>
+                        <tr>
+                           <td class="label-bio">Kelas</td>
+                            <td>: B</td> 
+                        </tr>
+                        <tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- WADAH UTAMA DAFTAR TUGAS BERDERET -->
+        <div class="card">
+            <h3>Kumpulan Tugas Algoritma Pembrograman</h3>
+            
+            <!-- TUGAS 1 -->
+            <div class="list-item">
+                <div class="badge">Tugas 1</div>
+                <div class="item-text">
+                    <h4>Tugas 1: Kerjakan Soal di Bawah Ini</h4>
+                    
+                    <div class="soal-box">
+                        <strong>Soal Teori & Kasus:</strong>
+                        <ol>
+                            <li>Berikan contoh algoritma di kehidupan sehari hari dengan studi kasus dibawah ini:
+                                <ul>
+                                    <li>a. Mengambil uang di ATM</li>
+                                    <li>b. Membuat kopi yang rasa manis dan pahitnya pas</li>
+                                    <li>c. Menghitung nilai y dari persamaan y = 3x + 6</li>
+                                </ul>
+                            </li>
+                            <li>Apa yang dimaksud dengan algoritma dan program?</li>
+                            <li>Suatu algoritma terdiri dari tiga struktur dasar, yaitu sekuensial, pemilihan, dan perulangan. Jelaskan masing-masing!</li>
+                            <li>Uraikan fungsi dari Bahasa pemrograman yg anda ketahui !</li>
+                        </ol>
+                        <strong>Instruksi Tambahan:</strong><br>
+                        Jawaban diberi NAMA_KELAS dan di taruk didrive masing2 Mhs (Open Acces) dan Linknya dikirim diForum ini (Komentar)
+                    </div>
+                    
+                    <span class="info-note">⚠️ Jawaban diberi NAMA_KELAS dan ditaruh di drive masing-masing Mhs (Open Access) dan Linknya dikirim di Forum ini. Dikumpulkan minggu depan pada waktu pertemuan (Kelas) langsung dari laptop masing-masing, boleh dititipkan ke Laptop temannya.</span>
+                    <br>
+                    <a href="https://drive.google.com/file/d/1WnABnq86LxoZtLQjlCqMYK9ZCnk2c3na/view?usp=sharing" target="_blank" class="tombol-buka">📥 Buka / Unduh Tugas 1</a>
+                </div>
+            </div>
+            
+            <!-- TUGAS 2 -->
+            <div class="list-item">
+                <div class="badge">Tugas 2</div>
+                <div class="item-text">
+                    <h4>Tugas 2: kerjakan soal dibawah ini</h4>
+                    <p>Buatlah Algoritma Skuensial dari sebuah kasus, Terdiri dari Flowchart, Psodocode/Diskripsi Program dan Programnya (bebas pakai bahasa pemrograman apa saja.</p>
+                    <!-- Ganti tanda # di bawah ini dengan Link Drive Tugas 2 Anda -->
+                    <a href="https://drive.google.com/file/d/1k8lDhVLvK2l8i9qrKWE9TxpPmpKO1xBQ/view?usp=sharing" target="_blank" class="tombol-buka">📥 Buka / Unduh Tugas 2</a>
+                </div>
+            </div>
+
+            <!-- TUGAS 3 -->
+            <div class="list-item">
+                <div class="badge">Tugas 3</div>
+                <div class="item-text">
+                    <h4>Tugas 3: Implementasi Struktur Perulangan</h4>
+                    
+                    <div class="soal-box">
+                        <strong>Instruksi Program:</strong><br>
+                        Buatlah Program yang terdiri dari :
+                        <ul>
+                            <li>- Perulangan Struktur For</li>
+                            <li>- Perulangan Struktur While</li>
+                            <li>- Perulangan Struktur Do-While</li>
+                            <li>- Perulangan Bersarang (Nested Loop)</li>
+                            <li>- menggunakan bahasa pemrograman yang kalian bisa (Bebas)Hasil kerjaannya dikumpulkan waktu UAS.Bisa dijadikan satu dengan tugas sebelumnya.</li>
+                        </ul>
+                        Note : Nilai + Jika diletakkan di github (Online) 
+                    </div>
+                    
+                    <span class="info-note">📌 Hasil kerjaannya dikumpulkan waktu UAS. Bisa dijadikan satu dengan tugas sebelumnya. <br><strong>Note:</strong> Nilai + Jika diletakkan di github (Online).</span>
+                    <br>
+                    <!-- Ganti tanda # di bawah ini dengan Link Drive Tugas 3 Anda -->
+                    <a href="https://drive.google.com/file/d/1RL73HXQEsr5eQDHiFEhRYaFzvgbiVXLc/view?usp=sharing" target="_blank" class="tombol-buka">📥 Buka / Unduh Tugas 3 (UAS)</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>
